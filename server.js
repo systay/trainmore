@@ -33,22 +33,41 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
 // Database connection
-const dbConfig = {
-    host: process.env.DATABASE_HOST,
-    user: process.env.DATABASE_USERNAME,
-    password: process.env.DATABASE_PASSWORD,
-    database: process.env.DATABASE_NAME,
-    ssl: process.env.DATABASE_SSL_CA ? {
-        ca: process.env.DATABASE_SSL_CA
-    } : false
-};
+let dbConfig;
+
+if (process.env.DATABASE_URL) {
+    // Use PlanetScale DATABASE_URL format
+    dbConfig = {
+        uri: process.env.DATABASE_URL
+    };
+} else {
+    // Fallback to individual environment variables
+    dbConfig = {
+        host: process.env.DATABASE_HOST,
+        user: process.env.DATABASE_USERNAME,
+        password: process.env.DATABASE_PASSWORD,
+        database: process.env.DATABASE_NAME,
+        ssl: process.env.DATABASE_SSL_CA ? {
+            ca: process.env.DATABASE_SSL_CA
+        } : false
+    };
+}
 
 let db;
 
 async function connectDB() {
     try {
-        db = await mysql.createConnection(dbConfig);
-        console.log('Connected to PlanetScale database');
+        if (process.env.DATABASE_URL) {
+            // Connect using DATABASE_URL
+            db = await mysql.createConnection(process.env.DATABASE_URL);
+            console.log('Connected to PlanetScale database via DATABASE_URL');
+        } else if (dbConfig.host) {
+            // Connect using individual config
+            db = await mysql.createConnection(dbConfig);
+            console.log('Connected to database via config');
+        } else {
+            throw new Error('No database configuration found');
+        }
     } catch (error) {
         console.error('Database connection failed:', error);
         // For development, we'll use a simple fallback
