@@ -1,0 +1,46 @@
+{
+  "name": "trainmore",
+  "version": "1.0.0",
+  "description": "BJJ Training Attendance PWA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:migrate": "node database/migrate.js",
+    "db:seed": "node database/seed.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.0",
+    "bcrypt": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "web-push": "^3.6.6",
+    "node-cron": "^3.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "bjj",
+    "training",
+    "attendance",
+    "pwa",
+    "notifications",
+    "martial-arts",
+    "schedule",
+    "progressive-web-app",
+    "push-notifications"
+  ],
+  "author": "TrainMore Contributors",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/trainmore-app/trainmore",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trainmore-app/trainmore.git"
+  },
+  "bugs": {
+    "url": "https://github.com/trainmore-app/trainmore/issues"
+  }
+}
